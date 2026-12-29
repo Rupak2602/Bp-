@@ -1,0 +1,2 @@
+[functions.admin-update]
+verify_jwt = false

@@ -1,0 +1,67 @@
+:root{--ink:#10292b;--bg:#eef2f1;--c:#5d7274;--tint:#dde6e5}
+body[data-z=normal]{--c:#137a4b;--tint:#cdeedb}body[data-z=warning]{--c:#a85400;--tint:#ffe4bd}body[data-z=high]{--c:#b92d32;--tint:#ffd5d2}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--tint);clip-path:ellipse(120% 58% at 50% 0);transition:background .8s}
+body.admin::before{clip-path:none;height:190px;background:var(--ink)}
+header,main{max-width:560px;margin:auto;padding:16px 20px}
+header{display:flex;align-items:center;gap:12px;position:relative}.admin header,.admin h1{color:#fff}
+.brand{display:flex;gap:8px;align-items:center;font:700 1.15rem 'Bricolage Grotesque',sans-serif;margin-right:auto}.brand img{width:30px}
+h1,h2,strong{font-family:'Bricolage Grotesque',sans-serif}h1{font-size:2rem;animation:in .6s both}
+.sub,.muted{opacity:.75}
+.live{font-size:.85rem;font-weight:600;padding:5px 10px;border-radius:99px;background:#fff;color:#8a5a00}
+.live::before{content:"●";margin-right:5px}.live.on{color:#137a4b}.live.off{color:#b92d32}
+button{font:600 1rem Figtree,sans-serif;cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #2878ff;outline-offset:2px}
+.icon{min-width:44px;height:44px;border:0;background:none;font-size:1.8rem}.icon.txt{font-size:.9rem}
+#menu{position:absolute;right:20px;top:66px;z-index:5;background:#fff;border-radius:20px;padding:8px;box-shadow:0 20px 50px #10292b33;animation:pop .2s both;transform-origin:top right}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:14px 18px;border-radius:12px}#menu button:hover{background:var(--bg)}
+.user main{text-align:center}
+.dial{position:relative;width:min(100%,400px);aspect-ratio:1;margin:18px auto}.dial svg{width:100%}
+.dial div{position:absolute;inset:0;display:grid;place-content:center}
+#num{font-size:clamp(5rem,32vw,9rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--c);transition:color .6s,opacity .25s,transform .25s}
+#num.leave{opacity:0;transform:translateY(-24px) scale(.94)}#num.enter{animation:in .45s both}
+#status{font-weight:600;font-size:1.3rem;color:var(--c)}#status.enter{display:inline-block;animation:pop .5s both}
+line{stroke-width:2;opacity:.3;transition:.4s}line.cur{stroke-width:5;opacity:1}
+#msg{font-size:1.1rem;margin-bottom:8px}.note{font-size:.85rem;margin-top:28px;opacity:.75;text-align:left}
+.stale #num,.stale #status{opacity:.45}
+dialog{margin:auto;border:0;border-radius:24px;padding:28px;width:min(90%,420px);color:var(--ink)}dialog[open]{animation:pop .25s both}dialog::backdrop{background:#10292b88}dialog p{margin:12px 0}
+.btn{border:0;background:var(--ink);color:#fff;padding:14px 24px;border-radius:14px}.btn:disabled{opacity:.5}
+#login{display:grid;gap:12px;background:#fff;padding:24px;border-radius:24px;margin-top:20px}input{font-size:1.4rem;padding:12px;border:2px solid var(--tint);border-radius:12px;width:100%}
+.now{display:flex;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:18px 22px;margin:18px 0}.now #num{font-size:4.5rem}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+#grid button{height:52px;border-radius:14px;border:2px solid transparent;transition:transform .15s,background .3s}
+#grid .normal{background:#cdeedb;color:#0c5c37}#grid .warning{background:#ffe4bd;color:#7d3e00}#grid .high{background:#ffd5d2;color:#8f1f24}
+#grid button:active{transform:scale(.9)}#grid button.sel{background:var(--ink);color:#fff}#grid button.busy{animation:spin .7s infinite alternate}#grid button:disabled{cursor:wait}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:90%}#toast.show{opacity:1}
+@keyframes in{from{opacity:0;transform:translateY(22px)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}@keyframes spin{to{opacity:.4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Mobile-only motion. Blinks stay at about 1 per second (safe: under 3 flashes per second). */
+@media (max-width:640px){
+  .user[data-z=high]:not(.stale)::before{animation:blinkbg 1s ease-in-out infinite}
+  .user[data-z=high]:not(.stale) .dial>div{animation:blink 1s ease-in-out infinite}
+  .user[data-z=high]:not(.stale) .dial{animation:shake 2s infinite}
+  .user[data-z=warning]:not(.stale) .dial>div{animation:beat 1.6s infinite}
+  .user[data-z=normal]:not(.stale) .dial>div{animation:beat 3s infinite}
+  .dial::after{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid var(--c);opacity:0;pointer-events:none}
+  .user[data-z]:not(.stale) .dial::after{animation:ring 2s ease-out infinite}
+  .dial svg{animation:spinin 1.2s cubic-bezier(.2,.8,.2,1) both}
+  line.cur{animation:blink 1s infinite}
+  .live.on::before{display:inline-block;animation:blink 1.4s infinite}
+  .brand img{animation:beat 1.6s infinite}
+  .user h1{animation:in .7s both,float 4s 1s ease-in-out infinite}
+  .sub,#msg,.note{animation:in .8s .2s both}
+  #menu button{animation:in .35s both}#menu button:nth-child(2){animation-delay:.06s}#menu button:nth-child(3){animation-delay:.12s}#menu button:nth-child(4){animation-delay:.18s}
+  button:active{transform:scale(.92)}
+  #grid button{animation:pop .4s both}#grid button:nth-child(3n+2){animation-delay:.08s}#grid button:nth-child(3n){animation-delay:.16s}
+  #grid button.sel{animation:beat 1.2s infinite}
+}
+@keyframes blink{50%{opacity:.25}}
+@keyframes blinkbg{50%{opacity:.35}}
+@keyframes beat{15%{transform:scale(1.07)}30%{transform:scale(1)}45%{transform:scale(1.04)}60%{transform:scale(1)}}
+@keyframes shake{0%,20%,100%{translate:0}4%,12%{translate:-6px}8%,16%{translate:6px}}
+@keyframes ring{0%{opacity:.6;transform:scale(.9)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes spinin{from{opacity:0;transform:rotate(-120deg) scale(.7)}}
+@keyframes float{50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+body{overflow-x:hidden}

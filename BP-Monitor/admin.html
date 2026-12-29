@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulseline admin</title><meta name="theme-color" content="#eef2f1">
+<link rel="icon" href="assets/images/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css"></head><body class="admin">
+<header><span class="brand"><img src="assets/images/logo.svg" alt="">Pulseline</span><span id="live" class="live" role="status">Connecting</span></header>
+<main>
+<h1>Admin dashboard</h1>
+
+<section id="panel"><div class="now"><strong id="num">–</strong><div><span id="status">Waiting</span><p id="updated" class="muted"></p></div></div><div id="grid"></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/shared.js"></script>
+<script src="assets/js/admin.js"></script>
+</body></html>

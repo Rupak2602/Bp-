@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pulseline: Rupak's reading</title><meta name="theme-color" content="#eef2f1">
+<link rel="icon" href="assets/images/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css"></head><body class="user">
+<header><span class="brand"><img src="assets/images/logo.svg" alt="">Pulseline</span><span id="live" class="live" role="status">Connecting</span><button id="dots" class="icon" aria-label="Menu" aria-expanded="false">⋮</button>
+<nav id="menu" hidden><button data-a="download">⬇ Download Report</button><button data-a="download">📄 Download PDF</button><button data-a="share">↗ Share Report</button><button data-a="about">ⓘ About This App</button></nav></header>
+<main>
+<h1>Hi, Rupak 👋</h1><p class="sub">Your Health, Your Priority</p>
+<div class="dial"><svg id="ticks" viewBox="0 0 300 300" aria-hidden="true"></svg><div aria-live="polite"><strong id="num">–</strong><span id="status">Waiting</span></div></div>
+<p id="msg">Waiting for the first reading.</p>
+<p id="updated" class="muted"></p>
+<p class="note">These colour ranges are custom app categories, not a diagnosis. One number cannot establish blood pressure status, which needs both systolic and diastolic readings.</p>
+</main>
+<dialog id="about"><h2>Pulseline</h2><p>Version 1.0.0</p><p>Shows Rupak the latest reading selected by the admin, live.</p><p>It is not a medical device and gives no medical advice. Measure with a validated monitor and speak to a doctor about your results. If you feel unwell, seek medical care.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="assets/js/config.js"></script><script src="assets/js/shared.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.0.0/dist/jspdf.umd.min.js"></script><script src="assets/js/report.js"></script><script src="assets/js/user.js"></script>
+</body></html>
